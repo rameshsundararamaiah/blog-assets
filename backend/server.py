@@ -68,7 +68,7 @@ async def generate_image(request: ImageGenRequest):
         logger.info(f"Generating image for prompt: {request.prompt}")
         images = await image_gen.generate_images(
             prompt=request.prompt,
-            model="gpt-image-1",
+            model="dall-e-3",
             number_of_images=1
         )
         
