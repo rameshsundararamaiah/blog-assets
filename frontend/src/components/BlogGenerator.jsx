@@ -398,6 +398,11 @@ const BlogGenerator = () => {
                                                                 <Download className="h-4 w-4" />
                                                             </Button>
                                                         )}
+                                                        {job.status === 'error' && (
+                                                            <span className="text-xs text-red-500" title={job.error}>
+                                                                {job.error ? (job.error.length > 20 ? job.error.substring(0, 20) + '...' : job.error) : 'Failed'}
+                                                            </span>
+                                                        )}
                                                     </TableCell>
                                                 </TableRow>
                                             ))}
