@@ -164,10 +164,23 @@ const BlogGenerator = () => {
                 newJobs[i].status = 'completed';
             } else {
                 newJobs[i].status = 'error';
+                newJobs[i].error = "No image data returned";
             }
         } catch (e) {
             console.error(e);
             newJobs[i].status = 'error';
+            newJobs[i].error = e.response?.data?.detail || e.message || "Unknown error";
+            
+            // If budget exceeded, stop the loop to prevent further failures
+            if (newJobs[i].error.includes("Budget has been exceeded")) {
+                 toast({
+                    variant: "destructive",
+                    title: "Budget Exceeded",
+                    description: "Universal Key budget limit reached. Please add balance in your Profile.",
+                    duration: 10000
+                });
+                break; // Stop processing
+            }
         }
         
         setBulkJobs([...newJobs]);
